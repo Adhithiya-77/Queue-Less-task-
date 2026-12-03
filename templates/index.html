@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QueueLess - Skip the Line</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <nav class="nav"><a class="brand" href="/"><span class="brand-mark"><i data-lucide="ticket-check"></i></span>QueueLess</a>
+    <div class="nav-links">{% if user %}<a class="btn btn-soft" href="{{ '/provider' if user.role == 'provider' else '/dashboard' }}">Dashboard</a>{% else %}<a href="/login">Login</a><a class="btn btn-primary" href="/register">Get Started</a>{% endif %}</div>
+  </nav>
+  <main>
+    <section class="hero"><div><span class="eyebrow">SMART QUEUE MANAGEMENT</span><h1>Skip the Line.<br><span>Save Your Time.</span></h1><p>Join queues remotely, track your position live, and arrive exactly when it's your turn.</p><div class="hero-actions"><a class="btn btn-primary" href="/register">Get Started <i data-lucide="arrow-right"></i></a><a class="btn btn-soft" href="#services">View Services</a></div></div>
+      <div class="hero-panel"><div class="panel-head"><span>Live queue</span><span class="live-dot">Live</span></div><div class="ticket-preview"><div><span class="muted">Now serving</span><strong>A-024</strong></div><div class="ticket-icon"><i data-lucide="users"></i></div></div><div class="queue-preview"><div><span>General Service</span><strong>5 ahead</strong></div><div class="progress"><span></span></div><small>Estimated wait: 25 minutes</small></div></div>
+    </section>
+    <section class="section" id="how"><span class="eyebrow">HOW IT WORKS</span><h2>Three steps. Less waiting.</h2><div class="feature-grid"><article><span class="feature-icon"><i data-lucide="map-pin"></i></span><h3>Choose a service</h3><p>Find an available centre and select the department you need.</p></article><article><span class="feature-icon"><i data-lucide="scan-line"></i></span><h3>Join the queue</h3><p>Receive a digital ticket and know your place instantly.</p></article><article><span class="feature-icon"><i data-lucide="bell-ring"></i></span><h3>Track and arrive</h3><p>Follow live updates and get there when it's almost your turn.</p></article></div></section>
+    <section class="section" id="services"><span class="eyebrow">AVAILABLE SERVICES</span><h2>Services ready for you</h2><div class="service-grid">{% for service in services %}<article class="service-card"><div class="service-icon"><i data-lucide="building-2"></i></div><h3>{{ service.service_name }}</h3><p>{{ service.description or 'Professional in-person assistance.' }}</p><a href="/dashboard">Join queue <i data-lucide="arrow-right"></i></a></article>{% else %}<article class="service-card"><h3>No services yet</h3><p>Service providers can add services from their dashboard.</p></article>{% endfor %}</div></section>
+  </main>
+  <footer><a class="brand" href="/"><span class="brand-mark"><i data-lucide="ticket-check"></i></span>QueueLess</a><span>Smart waiting for better days.</span></footer>
+  <script src="/static/js/main.js"></script>
+</body></html>
